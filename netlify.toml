@@ -1,0 +1,48 @@
+# =============================================================================
+# Netlify deploy configuration — Alisher Axmedov portfolio (static dc-runtime SPA)
+# Publishes the client-rendered site from the public/ web root and applies the
+# production security-header + caching policy.
+# After connecting a custom domain, find-and-replace `your-domain.com` across
+# the repo (robots.txt, sitemap.xml, index.html head).
+# =============================================================================
+
+[build]
+  publish = "public"
+
+# ---- Security headers: applied to EVERY response --------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-XSS-Protection = "0"
+
+# ---- App-owned assets (images, icons, OG card): revalidate daily so content
+#      swaps propagate (filenames are not fingerprinted) --------------------
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# ---- Version-pinned vendored libraries: stable under a given name -> forever
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ---- HTML documents: never cache the shell, always revalidate -------------
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

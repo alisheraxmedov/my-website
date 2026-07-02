@@ -1,0 +1,7 @@
+# robots.txt — Alisher Axmedov portfolio
+# Static site: allow all crawlers full access.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://your-domain.com/sitemap.xml

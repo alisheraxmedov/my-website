@@ -1,0 +1,30 @@
+# Run:   docker compose up -d --build     ->  http://localhost:3002
+# Logs:  docker compose logs -f
+# Stop:  docker compose down
+services:
+  portfolio:
+    build: .
+    image: alisher-axmedov-portfolio:latest
+    container_name: portfolio
+    ports:
+      - "3002:3002"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "3002"
+    restart: unless-stopped
+    init: true
+    # ---- container hardening (the static server writes nothing to disk) ----
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3

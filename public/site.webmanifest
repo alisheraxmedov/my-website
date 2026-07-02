@@ -1,0 +1,17 @@
+{
+  "name": "Alisher Axmedov — AI Engineer",
+  "short_name": "A. Axmedov",
+  "description": "Portfolio of Alisher Axmedov — AI Engineer building LLM agents, RAG systems, NLP and speech interfaces, and Flutter apps.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#131519",
+  "theme_color": "#131519",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

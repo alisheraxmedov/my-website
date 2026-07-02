@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Alisher Axmedov — AA monogram">
+  <defs>
+    <!-- whisper of centered brand glow; fades to pure #131519 well before the edges -->
+    <radialGradient id="mg" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2a93e" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#f2a93e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- solid full-bleed dark background (maskable icons get cropped) -->
+  <rect width="512" height="512" fill="#131519"/>
+  <circle cx="256" cy="256" r="220" fill="url(#mg)"/>
+  <!-- "AA" monogram, centered inside the 80% safe zone, bolder than the favicon -->
+  <path d="M116 364 L174 148 L232 364 M134.5 295 L213.5 295 M280 364 L338 148 L396 364 M298.5 295 L377.5 295"
+        fill="none" stroke="#f2a93e" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

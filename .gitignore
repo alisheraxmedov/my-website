@@ -1,0 +1,56 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Env / secrets & credentials (security: never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cert
+*.cer
+*.der
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+*.ppk
+.npmrc
+.netrc
+.pypirc
+*.token
+*.secret
+secrets.*
+.secrets/
+credentials*.json
+service-account*.json
+gha-creds-*.json
+.aws/
+.ssh/
+.gnupg/
+
+# Host / deploy caches
+.netlify/
+.vercel/
+.cache/
+dist/
+
+# Editor source — original DesignCombo export, kept locally but not committed
+# (bulky base64 image state + pre-hardening runtime). Delete this line to track it.
+.attic/
+
+# Local runtime
+*.pid

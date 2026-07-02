@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Alisher Axmedov — AA monogram">
+  <!-- rounded-square chip, dark surface -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#1c2027"/>
+  <!-- subtle accent border (echoes the 1px nav mark) -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#f2a93e" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- "AA" monogram as bold monoline vector strokes (legible at 16px) -->
+  <path d="M14 45 L21.5 20 L29 45 M16.4 37 L26.6 37 M35 45 L42.5 20 L50 45 M37.4 37 L47.6 37"
+        fill="none" stroke="#f2a93e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
