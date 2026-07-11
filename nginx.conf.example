@@ -1,6 +1,6 @@
 # =============================================================================
 # nginx configuration EXAMPLE — Alisher Axmedov portfolio
-# Static, client-rendered "dc-runtime" single-page site. Serves the deployable
+# Static, prerendered single-page site. Serves the deployable
 # web root at public/. Copy the relevant blocks into your nginx setup, then
 # find-and-replace `your-domain.com` and adjust the `root` path.
 #
@@ -62,7 +62,7 @@ server {
     # SECURITY HEADERS — sent on every response. `always` ensures they are
     # attached to error responses (4xx/5xx) too. Inherited by `location /`.
     # =========================================================================
-    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
+    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
     add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "DENY" always;
@@ -82,10 +82,10 @@ server {
     # This location uses add_header, so per the inheritance rule at the top it
     # must RE-DECLARE the full security header set alongside its cache override.
     # =========================================================================
-    # Version-pinned vendored libraries never change under a given name -> cache
-    # forever. `^~` makes this longest-prefix match win over `/assets/` below.
-    location ^~ /assets/vendor/ {
-        add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
+    # Self-hosted fonts are content-stable under a given name -> cache forever.
+    # `^~` makes this longest-prefix match win over `/assets/` below.
+    location ^~ /assets/fonts/ {
+        add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
         add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "DENY" always;
@@ -101,7 +101,7 @@ server {
     # App-owned assets (images, icons, OG card): filenames are not fingerprinted,
     # so revalidate daily to let content swaps propagate.
     location /assets/ {
-        add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
+        add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests" always;
         add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-Frame-Options "DENY" always;

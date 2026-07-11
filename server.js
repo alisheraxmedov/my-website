@@ -18,17 +18,18 @@ const PORT = Number(process.env.PORT) || 3002;
 const HOST = process.env.HOST || '127.0.0.1';
 
 // Single source of truth for the Content-Security-Policy. Mirrors the meta CSP
-// in public/index.html and every host config. 'unsafe-eval' is REQUIRED by the
-// in-browser Babel runtime; style 'unsafe-inline' by inline style attributes.
+// in public/index.html and every host config. The site is fully static with
+// external CSS/JS and self-hosted fonts, so no 'unsafe-eval', no
+// 'unsafe-inline', and no third-party font/style origins are needed.
 const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-src 'none'",
   "frame-ancestors 'none'",
-  "script-src 'self' 'unsafe-eval'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "script-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
   "manifest-src 'self'",
@@ -74,7 +75,7 @@ const MIME = {
 
 function cacheFor(pathname, ext) {
   if (ext === '.html') return 'public, max-age=0, must-revalidate';
-  if (pathname.startsWith('/assets/vendor/')) return 'public, max-age=31536000, immutable';
+  if (pathname.startsWith('/assets/fonts/')) return 'public, max-age=31536000, immutable';
   if (pathname.startsWith('/assets/')) return 'public, max-age=86400';
   return 'public, max-age=3600';
 }
