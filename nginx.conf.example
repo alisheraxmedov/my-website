@@ -1,5 +1,5 @@
 # =============================================================================
-# nginx configuration EXAMPLE — Alisher Axmedov portfolio
+# nginx configuration EXAMPLE — Alisher Akhmedov portfolio
 # Static, prerendered single-page site. Serves the deployable
 # web root at public/. Copy the relevant blocks into your nginx setup, then
 # find-and-replace `your-domain.com` and adjust the `root` path.

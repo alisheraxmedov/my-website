@@ -4,7 +4,7 @@
 services:
   portfolio:
     build: .
-    image: alisher-axmedov-portfolio:latest
+    image: alisher-akhmedov-portfolio:latest
     container_name: portfolio
     ports:
       - "3002:3002"
@@ -12,6 +12,9 @@ services:
       NODE_ENV: production
       HOST: "0.0.0.0"
       PORT: "3002"
+      # Contact form → Telegram. Read from ./.env (written by the deploy workflow).
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     restart: unless-stopped
     init: true
     # ---- container hardening (the static server writes nothing to disk) ----

@@ -1,4 +1,4 @@
-# robots.txt — Alisher Axmedov portfolio
+# robots.txt — Alisher Akhmedov portfolio
 # Static site: allow all crawlers full access.
 
 User-agent: *

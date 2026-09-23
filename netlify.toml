@@ -1,5 +1,5 @@
 # =============================================================================
-# Netlify deploy configuration — Alisher Axmedov portfolio (static site)
+# Netlify deploy configuration — Alisher Akhmedov portfolio (static site)
 # Publishes the prerendered site from the public/ web root and applies the
 # production security-header + caching policy.
 # After connecting a custom domain, find-and-replace `your-domain.com` across

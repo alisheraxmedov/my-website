@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Alisher Axmedov — Artificial Intelligence Engineer. AI Agents, RAG, NLP, Speech, Flutter. Samarkand, Uzbekistan.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Alisher Akhmedov — Artificial Intelligence Engineer. AI Agents, RAG, NLP, Speech, Flutter. Samarkand, Uzbekistan.">
   <defs>
     <!-- subtle radial accent glow, upper-right (echoes the hero) -->
     <radialGradient id="ogGlow" gradientUnits="userSpaceOnUse" cx="965" cy="250" r="540">
@@ -57,7 +57,7 @@
 
   <!-- ===== name ===== -->
   <text x="82" y="250" font-family="'Space Grotesk','Helvetica Neue',Arial,'Liberation Sans',sans-serif" font-weight="700" font-size="104" letter-spacing="-3" fill="#e9ebef">Alisher</text>
-  <text x="82" y="350" font-family="'Space Grotesk','Helvetica Neue',Arial,'Liberation Sans',sans-serif" font-weight="700" font-size="104" letter-spacing="-3" fill="#e9ebef">Axmedov</text>
+  <text x="82" y="350" font-family="'Space Grotesk','Helvetica Neue',Arial,'Liberation Sans',sans-serif" font-weight="700" font-size="104" letter-spacing="-3" fill="#e9ebef">Akhmedov</text>
 
   <!-- ===== role ===== -->
   <text x="82" y="414" font-family="'Space Grotesk','Helvetica Neue',Arial,'Liberation Sans',sans-serif" font-weight="600" font-size="35" letter-spacing="-0.3" fill="#f2a93e">Artificial Intelligence Engineer</text>
