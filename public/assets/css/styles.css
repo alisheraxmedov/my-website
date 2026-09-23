@@ -345,7 +345,7 @@ html.theme-transition *{
 .portrait__frame::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 100% at 50% 0%,transparent 55%,rgba(0,0,0,.28));
   opacity:.7;mix-blend-mode:multiply}
-.portrait__img{width:100%;height:100%;object-fit:cover;object-position:center;
+.portrait__img{width:100%;height:100%;object-fit:cover;object-position:center top;
   filter:saturate(1.02) brightness(calc(1 - var(--img-shade)))}
 .portrait__scan{position:absolute;left:0;right:0;top:0;height:38%;pointer-events:none;
   background:linear-gradient(180deg,var(--accent-soft),transparent);
