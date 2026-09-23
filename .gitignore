@@ -14,7 +14,6 @@ yarn-error.log*
 # Env / secrets & credentials (security: never commit)
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.crt

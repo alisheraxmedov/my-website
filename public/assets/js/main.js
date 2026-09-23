@@ -1,5 +1,5 @@
 /* =========================================================================
-   Alisher Axmedov — Portfolio interactivity
+   Alisher Akhmedov — Portfolio interactivity
    Vanilla, dependency-free, CSP-safe (no eval, no inline handlers).
    ========================================================================= */
 (function () {
@@ -11,6 +11,8 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EMAIL = 'alisheraxmedov4x4@gmail.com';
+  var CV_URL = '/assets/cv/Alisher_Akhmedov_CV.pdf';
+  var cvRequested = false;
 
   /* ---------------- Theme toggle ---------------- */
   (function theme() {
@@ -256,9 +258,12 @@
   (function cv() {
     $$('[data-cv]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        toast('CV on request — drop me a line and I’ll send it right over.');
+        cvRequested = true;
+        toast('Fill in the form below and your CV will download.');
         var c = doc.getElementById('contact');
         if (c) c.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        var name = $('[data-form] [name="name"]');
+        if (name) name.focus({ preventScroll: true });
       });
     });
   })();
@@ -295,18 +300,61 @@
       var href = 'mailto:' + EMAIL +
         '?subject=' + encodeURIComponent('Portfolio enquiry from ' + name) +
         '&body=' + encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-      var link = $('[data-mailto]');
-      if (link) link.setAttribute('href', href);
-      var st = $('[data-success-text]');
-      if (st) st.textContent = 'Thanks, ' + name + ' — I’ve got the details. Since this is a static page, tap below to open it in your mail app and it’ll fire straight to my inbox.';
-      form.hidden = true;
-      if (success) { success.hidden = false; var h = success.querySelector('h3'); if (h) h.setAttribute('tabindex', '-1'), h.focus(); }
+      var submitBtn = form.querySelector('[type="submit"]');
+      var hp = field('website');
+
+      function downloadCv() {
+        var a = doc.createElement('a');
+        a.href = CV_URL;
+        a.download = 'Alisher_Akhmedov_CV.pdf';
+        doc.body.appendChild(a);
+        a.click();
+        doc.body.removeChild(a);
+      }
+
+      function showSuccess(sent) {
+        var link = $('[data-mailto]');
+        var cvLink = $('[data-cv-link]');
+        var st = $('[data-success-text]');
+        var h = success && success.querySelector('h3');
+        if (cvRequested) downloadCv();
+        if (h) h.textContent = sent ? 'Message sent.' : 'Message ready to send.';
+        if (link) { link.setAttribute('href', href); link.hidden = sent; }
+        if (cvLink) cvLink.hidden = !cvRequested;
+        if (st) {
+          if (sent) {
+            st.textContent = 'Thanks, ' + name + ' — your message is on its way to me. I’ll reply to ' + email + ' soon.' +
+              (cvRequested ? ' Your CV download has started.' : '');
+          } else {
+            st.textContent = 'Thanks, ' + name + ' — I couldn’t send it automatically right now. Tap below to open it in your mail app and it’ll go straight to my inbox.' +
+              (cvRequested ? ' Your CV download has started.' : '');
+          }
+        }
+        form.hidden = true;
+        if (success) { success.hidden = false; if (h) h.setAttribute('tabindex', '-1'), h.focus(); }
+      }
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, message: msg, website: hp ? hp.value : '' })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok; }); })
+        .catch(function () { return false; })
+        .then(function (sent) {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
+          showSuccess(sent);
+        });
     });
 
     var resetBtn = $('[data-form-reset]');
     if (resetBtn) resetBtn.addEventListener('click', function () {
       form.reset();
       ['name', 'email', 'message'].forEach(function (n) { setErr(n, ''); });
+      cvRequested = false;
+      var cvLink = $('[data-cv-link]');
+      if (cvLink) cvLink.hidden = true;
       if (success) success.hidden = true;
       form.hidden = false;
       var first = field('name'); if (first) first.focus();

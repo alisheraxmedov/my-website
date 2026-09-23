@@ -11,11 +11,42 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { handleContact } from './lib/contact.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(__dirname, 'public');
 const PORT = Number(process.env.PORT) || 3002;
 const HOST = process.env.HOST || '127.0.0.1';
+
+// Minimal .env loader (zero dependencies) so the contact form can reach
+// Telegram locally. Existing environment variables win.
+try {
+  for (const line of readFileSync(join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/i);
+    if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) {
+      process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    }
+  }
+} catch { /* no .env file — fine */ }
+
+// POST /api/contact → Telegram (mirrors functions/api/contact.js on Cloudflare).
+async function contactRoute(req, res) {
+  const headers = { ...SECURITY_HEADERS, 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' };
+  let raw = '';
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 16 * 1024) {
+      res.writeHead(413, headers);
+      return res.end(JSON.stringify({ ok: false, error: 'Too large.' }));
+    }
+  }
+  let data = null;
+  try { data = JSON.parse(raw); } catch { /* handled below */ }
+  const { status, body } = await handleContact(data, process.env, { page: req.headers.referer || '' });
+  res.writeHead(status, headers);
+  res.end(JSON.stringify(body));
+}
 
 // Single source of truth for the Content-Security-Policy. Mirrors the meta CSP
 // in public/index.html and every host config. The site is fully static with
@@ -65,6 +96,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.gif': 'image/gif',
+  '.pdf': 'application/pdf',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
@@ -107,6 +139,11 @@ async function resolveFile(urlPath) {
 const server = createServer(async (req, res) => {
   const isHead = req.method === 'HEAD';
   try {
+    if ((req.url || '').split('?')[0] === '/api/contact') {
+      if (req.method === 'POST') return await contactRoute(req, res);
+      res.writeHead(405, { ...SECURITY_HEADERS, Allow: 'POST', 'Content-Type': MIME['.txt'] });
+      return res.end('Method Not Allowed');
+    }
     if (req.method !== 'GET' && !isHead) {
       res.writeHead(405, { ...SECURITY_HEADERS, Allow: 'GET, HEAD', 'Content-Type': MIME['.txt'] });
       return res.end('Method Not Allowed');
